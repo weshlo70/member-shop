@@ -340,9 +340,7 @@ function getStatusText(status) {
 
 
 function getStatusClass(status) {
-
-    switch (String(status).toLowerCase()) {
-
+    switch (String(status).trim().toLowerCase()) {
         case "paid":
         case "completed":
             return "status-success";
