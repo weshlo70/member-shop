@@ -86,30 +86,5 @@ document.addEventListener("DOMContentLoaded", function () {
             wrapper.appendChild(headerTitle);
         }
 
-    } else {
-
-
-} else {
-
-    // 其他網頁：將 LOGO 放進原本的導覽列
-
-    const header = document.querySelector(
-        "header, .header"
-    );
-
-    if (header) {
-
-        const logo = createLogo(48);
-
-        logo.classList.add("subpage-logo");
-
-        // 插入導覽列最左邊
-        header.prepend(logo);
-
     }
-
-}
-
-    }
-
 });

@@ -355,63 +355,7 @@ function renderCheckout(member) {
             .join("");
 
 
-    document.getElementById(
-        "currentBalance"
-    ).textContent =
-        formatMoney(
-            member.balance
-        );
-
-
-    document.getElementById(
-        "orderTotal"
-    ).textContent =
-        formatMoney(
-            checkoutTotal
-        );
-
-
-    const balanceAfter =
-        Number(member.balance) -
-        checkoutTotal;
-
-
-    document.getElementById(
-        "balanceAfter"
-    ).textContent =
-        formatMoney(
-            balanceAfter
-        );
-
-
-    // ====================================
-    // 餘額不足
-    // ====================================
-
-    if (
-        Number(member.balance) <
-        checkoutTotal
-    ) {
-
-        const shortage =
-            checkoutTotal -
-            Number(member.balance);
-
-
-        document.getElementById(
-            "checkoutMessage"
-        ).textContent =
-            "餘額不足，還需要 " +
-            formatMoney(
-                shortage
-            );
-
-
-        document.getElementById(
-            "confirmOrderButton"
-        ).disabled = true;
-
-    }
+    document.getElementById("orderTotal").textContent = formatMoney(checkoutTotal);
 
 }
 
@@ -623,22 +567,6 @@ async function submitOrder() {
                 "下單失敗";
 
 
-            if (
-                data.code ===
-                "INSUFFICIENT_BALANCE"
-            ) {
-
-                document.getElementById(
-                    "checkoutMessage"
-                ).textContent =
-                    "儲值餘額不足，還需要 " +
-                    formatMoney(
-                        data.shortage
-                    );
-
-            }
-
-
             button.disabled = false;
 
             return;
@@ -681,51 +609,9 @@ async function submitOrder() {
         `;
 
 
-        document.getElementById(
-            "currentBalance"
-        ).textContent =
-            formatMoney(
-                data.order.balanceBefore
-            );
-
-
-        document.getElementById(
-            "orderTotal"
-        ).textContent =
-            formatMoney(
-                data.order.totalAmount
-            );
-
-
-        document.getElementById(
-            "balanceAfter"
-        ).textContent =
-            formatMoney(
-                data.order.balanceAfter
-            );
-
-
-        document.getElementById(
-            "checkoutMessage"
-        ).textContent =
-            "付款成功，已從儲值餘額扣款。";
-
-
-        button.style.display =
-            "none";
-
-
-        // 3 秒後回首頁
-
-        setTimeout(
-            function () {
-
-                window.location.href =
-                    "index.html";
-
-            },
-            3000
-        );
+        document.getElementById("orderTotal").textContent = formatMoney(data.order.totalAmount);
+        button.style.display = "none";
+        window.location.href = "topup.html?orderId=" + encodeURIComponent(data.order.orderId);
 
 
     }

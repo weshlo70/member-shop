@@ -342,7 +342,7 @@ function renderOrder(order) {
                 </span>
 
                 <strong>
-                    儲值餘額
+                    ${escapeHtml(({BankTransfer:"銀行匯款",FaxCard:"傳真刷卡",StorePayment:"現場商店付款"})[order.paymentMethod] || "尚未提供／歷史訂單")}
                 </strong>
 
             </div>
@@ -351,6 +351,7 @@ function renderOrder(order) {
         </div>
 
 
+        ${['Unpaid','Rejected'].includes(order.status) ? `<a class="primary-button" href="topup.html?orderId=${encodeURIComponent(order.orderId)}">填寫付款資料</a>` : ''}
         <button
             class="primary-button"
             onclick="goBack()"
@@ -377,8 +378,9 @@ function getStatusText(status) {
         case "paid":
             return "已付款";
 
-        case "pending":
-            return "待付款";
+        case "unpaid": return "待付款";
+        case "rejected": return "付款資料退回";
+        case "pending": return "付款待審核";
 
         case "cancelled":
             return "已取消";

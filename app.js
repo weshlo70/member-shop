@@ -233,9 +233,6 @@ function showMember(member) {
     document.getElementById("memberIdDisplay").textContent =
         member.memberId || "";
 
-    document.getElementById("memberBalance").textContent =
-        formatMoney(member.balance);
-
     loginPage.classList.add("hidden");
     homePage.classList.remove("hidden");
 

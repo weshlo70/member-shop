@@ -24,10 +24,10 @@ $('search').onsubmit=e=>{e.preventDefault();run(async()=>{
   $('message').textContent=`顯示 ${r.members.length} 筆`+(r.truncated?'，請縮小查詢條件。':'');
   for(const m of r.members){
     const tr=document.createElement('tr');
-    for(const k of ['memberId','name','phone','balance','status']){const td=tr.insertCell();td.textContent=m[k];}
+    for(const k of ['memberId','name','phone','status']){const td=tr.insertCell();td.textContent=m[k];}
     const b=document.createElement('button');b.textContent='詳情';b.onclick=()=>run(async()=>{
       clearDetail(); const d=await api('adminMemberDetail',{query:m.memberId});
-      const labels={memberId:'會員編號',name:'姓名',phone:'電話',email:'Email',balance:'餘額',status:'狀態',createdAt:'建立時間',lastLogin:'最後登入'};
+      const labels={memberId:'會員編號',name:'姓名',phone:'電話',email:'Email',status:'狀態',createdAt:'建立時間',lastLogin:'最後登入'};
       for(const [k,label] of Object.entries(labels)){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=d.members[0][k]||'—';$('fields').append(dt,dd);}
       $('detail').hidden=false;
     });tr.insertCell().append(b);$('results').append(tr);

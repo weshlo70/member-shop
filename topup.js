@@ -25,8 +25,7 @@ document.addEventListener(
         setDefaultDateTime();
         bindPaymentMethodEvents();
         updatePaymentMethodFields();
-        loadMember(token);
-        loadTopupRequests(token);
+        loadPaymentOrder(token);
 
         document
             .getElementById("submitTopupButton")
@@ -63,7 +62,7 @@ function setDefaultDateTime() {
 
 
 // ========================================
-// 儲值方式切換
+// 付款方式切換
 // ========================================
 
 function bindPaymentMethodEvents() {
@@ -161,280 +160,6 @@ function updatePaymentMethodFields() {
 // 取得會員資料
 // ========================================
 
-async function loadMember(token) {
-
-    try {
-
-        const response =
-            await fetch(
-                API_URL +
-                "?action=member&token=" +
-                encodeURIComponent(token)
-            );
-
-        const data =
-            await response.json();
-
-        if (!data.success) {
-
-            localStorage.removeItem(
-                "memberToken"
-            );
-
-            window.location.href =
-                "index.html";
-
-            return;
-        }
-
-        document.getElementById(
-            "memberBalance"
-        ).textContent =
-            formatMoney(
-                data.member.balance
-            );
-    }
-    catch (error) {
-
-        console.error(
-            "取得會員資料失敗：",
-            error
-        );
-    }
-}
-
-
-// ========================================
-// 取得儲值紀錄
-// ========================================
-
-async function loadTopupRequests(token) {
-
-    const list =
-        document.getElementById(
-            "topupList"
-        );
-
-    try {
-
-        const response =
-            await fetch(
-                API_URL +
-                "?action=topupRequests&token=" +
-                encodeURIComponent(token)
-            );
-
-        const data =
-            await response.json();
-
-        if (!data.success) {
-
-            list.innerHTML = `
-                <div class="topup-empty">
-                    無法取得儲值紀錄
-                </div>
-            `;
-
-            return;
-        }
-
-        renderTopupRequests(
-            data.requests || []
-        );
-    }
-    catch (error) {
-
-        console.error(
-            "取得儲值紀錄失敗：",
-            error
-        );
-
-        list.innerHTML = `
-            <div class="topup-empty">
-                無法取得儲值紀錄，請稍後再試
-            </div>
-        `;
-    }
-}
-
-
-// ========================================
-// 顯示儲值紀錄
-// ========================================
-
-function renderTopupRequests(requests) {
-
-    const list =
-        document.getElementById(
-            "topupList"
-        );
-
-    if (!requests.length) {
-
-        list.innerHTML = `
-            <div class="topup-empty">
-                目前沒有儲值申請紀錄
-            </div>
-        `;
-
-        return;
-    }
-
-    list.innerHTML =
-        requests
-            .map(
-                function (request) {
-
-                    const paymentMethod =
-                        normalizePaymentMethod(
-                            request.paymentMethod
-                        );
-
-                    const methodText =
-                        paymentMethod === "FaxCard" ? "傳真刷卡" :
-                        paymentMethod === "StorePayment" ? "現場商店付款" : "銀行匯款";
-
-                    const detailHtml =
-                        paymentMethod === "StorePayment"
-                            ? `<div>現場收款人員：${escapeHtml(request.cashierName || "--")}</div>`
-                            : paymentMethod === "FaxCard"
-                            ? `
-                                <div>
-                                    傳真日期：
-                                    ${escapeHtml(
-                                        formatTransferDate(
-                                            request.faxDate
-                                        )
-                                    )}
-                                </div>
-
-                                <div>
-                                    傳真時間：
-                                    ${escapeHtml(
-                                        formatTransferTime(
-                                            request.faxTime
-                                        )
-                                    )}
-                                </div>
-
-                                <div>
-                                    信用卡末四碼：
-                                    ${escapeHtml(
-                                        request.cardLast4 || "--"
-                                    )}
-                                </div>
-                              `
-                            : `
-                                <div>
-                                    匯款日期：
-                                    ${escapeHtml(
-                                        formatTransferDate(
-                                            request.transferDate
-                                        )
-                                    )}
-                                </div>
-
-                                <div>
-                                    匯款時間：
-                                    ${escapeHtml(
-                                        formatTransferTime(
-                                            request.transferTime
-                                        )
-                                    )}
-                                </div>
-
-                                <div>
-                                    匯款銀行：
-                                    ${escapeHtml(
-                                        request.bank || "--"
-                                    )}
-                                </div>
-
-                                <div>
-                                    帳號後五碼：
-                                    ${escapeHtml(
-                                        request.accountLast5 || "--"
-                                    )}
-                                </div>
-                              `;
-
-                    return `
-                        <div class="topup-item">
-
-                            <div class="topup-item-top">
-
-                                <div>
-
-                                    <div class="topup-request-id">
-                                        ${escapeHtml(
-                                            request.requestId
-                                        )}
-                                    </div>
-
-                                    <div class="topup-date">
-                                        ${escapeHtml(
-                                            request.createdAt
-                                        )}
-                                    </div>
-
-                                </div>
-
-                                <div class="topup-amount">
-                                    ${formatMoney(
-                                        request.amount
-                                    )}
-                                </div>
-
-                            </div>
-
-                            <div class="topup-item-info">
-
-                                <div>
-                                    儲值方式：
-                                    ${escapeHtml(methodText)}
-                                </div>
-
-                                ${detailHtml}
-
-                                ${
-                                    request.note
-                                        ? `
-                                            <div>
-                                                備註：
-                                                ${escapeHtml(request.note)}
-                                            </div>
-                                          `
-                                        : ""
-                                }
-
-                            </div>
-
-                            <div class="topup-item-bottom">
-
-                                <span
-                                    class="${getStatusClass(
-                                        request.status
-                                    )}"
-                                >
-                                    ${getStatusText(
-                                        request.status
-                                    )}
-                                </span>
-
-                            </div>
-
-                        </div>
-                    `;
-                }
-            )
-            .join("");
-}
-
-
-// ========================================
-// 開始提交儲值申請
-// ========================================
-
 function submitTopup() {
 
     const token =
@@ -510,14 +235,11 @@ function submitTopup() {
         !Number.isInteger(Number(amount))
     ) {
         message.textContent =
-            "請輸入正確的儲值金額";
+            "請輸入正確的付款金額";
         return;
     }
 
-    if (Number(amount) < 2400) {
-        message.textContent = "每次儲值金額不得低於 NT$2,400";
-        return;
-    }
+
 
     if (paymentMethod === "StorePayment") {
         if (!cashierName) {
@@ -590,7 +312,7 @@ function submitTopup() {
 
 
 // ========================================
-// 真正送出儲值申請
+// 真正送出付款申請
 // ========================================
 
 async function sendTopupRequest(formData) {
@@ -618,11 +340,10 @@ async function sendTopupRequest(formData) {
                     body:
                         JSON.stringify({
                             action:
-                                "createTopupRequest",
+                                "submitPayment",
                             token:
                                 formData.token,
-                            amount:
-                                Number(formData.amount),
+                            orderId: new URLSearchParams(location.search).get("orderId"),
                             paymentMethod:
                                 formData.paymentMethod,
                             transferDate:
@@ -670,52 +391,18 @@ async function sendTopupRequest(formData) {
                 "topupMessage"
             ).textContent =
                 data.message ||
-                "儲值申請失敗";
+                "付款申請失敗";
 
             return;
         }
 
-        showSuccessModal(
-            data.request.requestId
-        );
-
-        document.getElementById(
-            "amount"
-        ).value = "";
-
-        document.getElementById("cashierName").value = "";
-
-        document.getElementById(
-            "bank"
-        ).value = "";
-
-        document.getElementById(
-            "accountLast5"
-        ).value = "";
-
-        document.getElementById(
-            "cardLast4"
-        ).value = "";
-
-        document.getElementById(
-            "note"
-        ).value = "";
-
-        setDefaultDateTime();
-
-        document.getElementById(
-            "topupMessage"
-        ).textContent =
-            "儲值申請已送出，等待確認";
-
-        loadTopupRequests(
-            formData.token
-        );
+        alert("付款資料已送出，等待確認");
+        location.href = "order-detail.html?orderId=" + encodeURIComponent(new URLSearchParams(location.search).get("orderId"));
     }
     catch (error) {
 
         console.error(
-            "送出儲值申請失敗：",
+            "送出付款申請失敗：",
             error
         );
 
@@ -733,7 +420,7 @@ async function sendTopupRequest(formData) {
 
 
 // ========================================
-// 儲值申請確認視窗
+// 付款申請確認視窗
 // ========================================
 
 function showConfirmModal(formData) {
@@ -751,12 +438,12 @@ function showConfirmModal(formData) {
 
     const detailHtml =
         formData.paymentMethod === "StorePayment"
-            ? `<div class="confirm-row"><span>儲值方式</span><strong>現場商店付款</strong></div>
+            ? `<div class="confirm-row"><span>付款方式</span><strong>現場商店付款</strong></div>
                <div class="confirm-row"><span>現場收款人員</span><strong>${escapeHtml(formData.cashierName)}</strong></div>`
             : isFaxCard
             ? `
                 <div class="confirm-row">
-                    <span>儲值方式</span>
+                    <span>付款方式</span>
                     <strong>傳真刷卡</strong>
                 </div>
 
@@ -793,7 +480,7 @@ function showConfirmModal(formData) {
               `
             : `
                 <div class="confirm-row">
-                    <span>儲值方式</span>
+                    <span>付款方式</span>
                     <strong>銀行匯款</strong>
                 </div>
 
@@ -842,17 +529,17 @@ function showConfirmModal(formData) {
         <div class="topup-success-box">
 
             <div class="topup-success-title">
-                確認送出儲值申請
+                確認送出付款申請
             </div>
 
             <div class="topup-confirm-text">
 
                 <div class="confirm-question">
-                    確定要送出這筆儲值申請嗎？
+                    確定要送出這筆付款申請嗎？
                 </div>
 
                 <div class="confirm-row">
-                    <span>儲值金額</span>
+                    <span>付款金額</span>
                     <strong>
                         ${formatMoney(formData.amount)}
                     </strong>
@@ -926,7 +613,7 @@ function showConfirmModal(formData) {
 
 
 // ========================================
-// 儲值成功視窗
+// 付款成功視窗
 // ========================================
 
 function showSuccessModal(requestId) {
@@ -947,7 +634,7 @@ function showSuccessModal(requestId) {
             </div>
 
             <div class="topup-success-title">
-                儲值申請已送出
+                付款申請已送出
             </div>
 
             <div class="topup-success-text">
@@ -998,7 +685,7 @@ function showSuccessModal(requestId) {
 
 
 // ========================================
-// 儲值方式
+// 付款方式
 // ========================================
 
 function normalizePaymentMethod(value) {
@@ -1193,3 +880,16 @@ function setLoading(show) {
     }
 }
 
+
+async function loadPaymentOrder(token) {
+ const button=document.getElementById('submitTopupButton'); button.disabled=true;
+ const orderId=new URLSearchParams(location.search).get('orderId');
+ try { if(!orderId) {location.href='orders.html';return;}
+ const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'paymentOrder',token,orderId})});
+ const d=await r.json(); if(!d.success) throw Error(d.message);
+ document.getElementById('paymentOrderId').textContent=d.order.orderId;
+ document.getElementById('amount').value=d.order.totalAmount;
+ if(!['Unpaid','Rejected'].includes(d.order.status)) throw Error('此訂單目前不可提交付款資料');
+ button.disabled=false;
+ }catch(e){document.getElementById('topupMessage').textContent=e.message;}
+}

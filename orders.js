@@ -321,8 +321,9 @@ function getStatusText(status) {
         case "paid":
             return "已付款";
 
-        case "pending":
-            return "待付款";
+        case "unpaid": return "待付款";
+        case "rejected": return "付款資料退回";
+        case "pending": return "付款待審核";
 
         case "cancelled":
             return "已取消";

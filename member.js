@@ -124,12 +124,6 @@ function showMember(member) {
 
 
     document.getElementById(
-        "memberBalance"
-    ).textContent =
-        formatMoney(member.balance);
-
-
-    document.getElementById(
         "memberStatus"
     ).textContent =
         member.status === "Active"

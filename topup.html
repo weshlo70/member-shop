@@ -9,7 +9,7 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>儲值紀錄</title>
+    <title>訂單付款</title>
 
     <link
         rel="stylesheet"
@@ -68,13 +68,13 @@
 
         <button
             class="back-button"
-            onclick="window.location.href='index.html'"
+            onclick="window.location.href='orders.html'"
         >
             ←
         </button>
 
         <div class="header-title">
-            儲值紀錄
+            訂單付款
         </div>
 
         <div></div>
@@ -84,56 +84,11 @@
 
     <main class="container">
 
-        <!-- 目前餘額 -->
-        <div class="balance-card">
-
-            <div class="balance-title">
-                目前儲值餘額
-            </div>
-
-            <div
-                id="memberBalance"
-                class="balance"
-            >
-                $0
-            </div>
-
-        </div>
-
-
-        <!-- 儲值說明 -->
+        <!-- 付款申請 -->
         <div class="info-card">
 
             <div class="card-title">
-                儲值方式
-            </div>
-
-            <div class="topup-description">
-                <p>
-                    儲值金額最低金額為2,400元。
-                </p>
-                <p>
-                    可選擇「銀行匯款」、「傳真刷卡」或「現場商店付款」提出儲值申請。
-                </p>
-
-                <p>
-                    我們確認款項或刷卡資料完成後，才會將金額加入您的貴賓餘額。
-                </p>
-
-                <div class="topup-notice">
-                    ⚠️ 送出申請後，餘額不會立即增加。
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- 儲值申請 -->
-        <div class="info-card">
-
-            <div class="card-title">
-                我要申請儲值
+                訂單付款資料 <span id="paymentOrderId"></span>
             </div>
 
 
@@ -141,25 +96,25 @@
             <div class="form-group">
 
                 <label for="amount">
-                    儲值金額
+                    付款金額
                 </label>
 
                 <input
                     id="amount"
                     type="number"
-                    min="2400"
+                    readonly
                     step="1"
-                    placeholder="請輸入儲值金額"
+                    placeholder="載入訂單金額"
                 >
 
             </div>
 
 
-            <!-- 儲值方式 -->
+            <!-- 付款方式 -->
             <div class="form-group">
 
                 <label>
-                    儲值方式
+                    付款方式
                 </label>
 
                 <div class="payment-method-options">
@@ -332,7 +287,7 @@
                     <label for="cashierName">現場收款人員姓名（必填）</label>
                     <input id="cashierName" type="text" maxlength="80" placeholder="請輸入現場收款人員姓名">
                 </div>
-                <div class="topup-notice">⚠️ 申請送出後仍須由管理員確認收到款項並核准，才會增加餘額。</div>
+                <div class="topup-notice">⚠️ 申請送出後仍須由管理員確認收到款項並核准，才會更新付款狀態。</div>
             </div>
 
             <!-- 備註 -->
@@ -355,7 +310,7 @@
                 id="submitTopupButton"
                 class="primary-button"
             >
-                送出儲值申請
+                送出付款申請
             </button>
 
 
@@ -366,26 +321,6 @@
 
         </div>
 
-
-        <!-- 儲值紀錄 -->
-        <div class="info-card">
-
-            <div class="card-title">
-                我的儲值申請
-            </div>
-
-            <div
-                id="topupList"
-                class="topup-list"
-            >
-
-                <div class="topup-loading">
-                    載入中...
-                </div>
-
-            </div>
-
-        </div>
 
     </main>
 

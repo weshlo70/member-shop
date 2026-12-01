@@ -110,9 +110,7 @@ async function loadDashboard() {
 
     const response =
       await fetch(
-        API_URL +
-        "?action=adminDashboard&token=" +
-        encodeURIComponent(token)
+        API_URL, {method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"paymentDashboard",token})}
       );
 
 
@@ -233,7 +231,7 @@ function renderStatistics(
 
 /**
  * ========================================
- * 儲值申請列表
+ * 付款申請列表
  * ========================================
  */
 function renderRequests(
@@ -250,7 +248,7 @@ function renderRequests(
 
     list.innerHTML =
       `<div class="empty">
-        目前沒有儲值申請
+        目前沒有付款申請
       </div>`;
 
     return;
@@ -288,7 +286,7 @@ function renderRequests(
                   class="approve-btn"
                   onclick="confirmApprove('${escapeAttr(request.requestId)}')"
                 >
-                  ✅ 核准儲值
+                  ✅ 核准付款
                 </button>
 
                 <button
@@ -376,7 +374,7 @@ function renderRequests(
               </div>
 
               <div>
-                💰 儲值方式：
+                💰 付款方式：
                 <strong>
                   ${escapeHtml(getPaymentMethodText(request.paymentMethod))}
                 </strong>
@@ -499,15 +497,15 @@ function confirmApprove(
   document.getElementById(
     "confirmTitle"
   ).textContent =
-    "確認核准儲值";
+    "確認核准付款";
 
 
   document.getElementById(
     "confirmText"
   ).innerHTML =
     `
-      確定要核准這筆儲值嗎？<br><br>
-      儲值申請：
+      確定要核准這筆付款嗎？<br><br>
+      付款申請：
       <strong>
         ${escapeHtml(requestId)}
       </strong><br>
@@ -515,11 +513,11 @@ function confirmApprove(
       <strong>
         ${formatMoney(request.amount)}
       </strong><br>
-      儲值方式：
+      付款方式：
       <strong>
         ${escapeHtml(getPaymentMethodText(request.paymentMethod))}
       </strong><br><br>
-      核准後會員餘額會立即增加。
+      核准後訂單將標記為已付款。
     `;
 
 
@@ -552,15 +550,15 @@ function confirmReject(
   document.getElementById(
     "confirmTitle"
   ).textContent =
-    "確認駁回儲值";
+    "確認駁回付款";
 
 
   document.getElementById(
     "confirmText"
   ).innerHTML =
     `
-      確定要駁回這筆儲值嗎？<br><br>
-      儲值申請：
+      確定要駁回這筆付款嗎？<br><br>
+      付款申請：
       <strong>
         ${escapeHtml(requestId)}
       </strong><br>
@@ -568,7 +566,7 @@ function confirmReject(
       <strong>
         ${formatMoney(request.amount)}
       </strong><br>
-      儲值方式：
+      付款方式：
       <strong>
         ${escapeHtml(getPaymentMethodText(request.paymentMethod))}
       </strong>
@@ -606,8 +604,8 @@ async function executePendingAction() {
     const action =
       pendingAction.type ===
       "approve"
-        ? "approveTopup"
-        : "rejectTopup";
+        ? "approvePayment"
+        : "rejectPayment";
 
 
     const response =
@@ -797,13 +795,14 @@ function findRequest(
 
 /**
  * ========================================
- * 儲值方式
+ * 付款方式
  * ========================================
  */
 function getPaymentMethodText(
   paymentMethod
 ) {
 
+  if (!paymentMethod) return "尚未提供／歷史訂單";
   return paymentMethod === "FaxCard" ? "傳真刷卡" :
     paymentMethod === "StorePayment" ? "現場商店付款" : "銀行匯款";
 }
@@ -847,11 +846,13 @@ function getStatusText(
 
   switch (status) {
 
+    case "Unpaid": return "待付款";
     case "Pending":
       return "待審核";
 
+    case "Paid":
     case "Approved":
-      return "已核准";
+      return "已付款";
 
     case "Rejected":
       return "已駁回";
@@ -878,6 +879,7 @@ function getStatusClass(
     case "Pending":
       return "status-pending";
 
+    case "Paid":
     case "Approved":
       return "status-approved";
 
