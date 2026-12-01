@@ -351,7 +351,7 @@ function renderOrder(order) {
         </div>
 
 
-        ${['Unpaid','Rejected'].includes(order.status) ? `<a class="primary-button" href="topup.html?orderId=${encodeURIComponent(order.orderId)}">填寫付款資料</a>` : ''}
+        ${['Unpaid','Rejected'].includes(order.status) ? `<button type="button" class="primary-button" data-payment-url="topup.html?orderId=${escapeHtml(encodeURIComponent(order.orderId))}" onclick="window.location.href=this.dataset.paymentUrl">填寫付款資料</button>` : ''}
         <button
             class="primary-button"
             onclick="goBack()"
