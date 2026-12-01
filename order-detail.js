@@ -398,23 +398,27 @@ function getStatusText(status) {
 
 function getStatusClass(status) {
 
-    switch (
-        String(status)
-            .toLowerCase()
-    ) {
+    switch (String(status).toLowerCase()) {
 
         case "paid":
         case "completed":
             return "status-success";
 
+        case "unpaid":
+            return "status-unpaid";
+
+        case "pending":
+            return "status-pending";
+
+        case "rejected":
+            return "status-rejected";
+
         case "cancelled":
             return "status-cancelled";
 
         default:
-            return "status-pending";
-
+            return "status-cancelled";
     }
-
 }
 
 
