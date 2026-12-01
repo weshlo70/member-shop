@@ -2365,3 +2365,47 @@ button {
 .shopping-guide-footer a:hover {
     color: #555;
 }
+
+/* 訂單付款狀態標籤 */
+
+.status-success,
+.status-pending,
+.status-unpaid,
+.status-rejected,
+.status-cancelled {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* 已付款：綠色 */
+.status-success {
+    background: #16a34a;
+    color: #ffffff;
+}
+
+/* 待付款：橘色 */
+.status-unpaid {
+    background: #ea7800;
+    color: #ffffff;
+}
+
+/* 待審核：藍色 */
+.status-pending {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* 付款退回：紅色 */
+.status-rejected {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+/* 已取消：灰色 */
+.status-cancelled {
+    background: #9ca3af;
+    color: #ffffff;
+}
