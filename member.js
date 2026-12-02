@@ -131,10 +131,7 @@ function showMember(member) {
             : member.status || "--";
 
 
-    document.getElementById(
-        "memberCreatedAt"
-    ).textContent =
-        member.createdAt || "--";
+
 
 
     document.getElementById(
