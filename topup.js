@@ -24,6 +24,8 @@ document.addEventListener(
 
         setDefaultDateTime();
         bindPaymentMethodEvents();
+        document.getElementById("paymentProvider").addEventListener("change", updatePaymentQr);
+        updatePaymentQr();
         updatePaymentMethodFields();
         loadPaymentOrder(token);
 
@@ -56,8 +58,8 @@ function setDefaultDateTime() {
 
     document.getElementById("transferDate").value = dateValue;
     document.getElementById("transferTime").value = timeValue;
-    document.getElementById("faxDate").value = dateValue;
-    document.getElementById("faxTime").value = timeValue;
+    document.getElementById("thirdDate").value = dateValue;
+    document.getElementById("thirdTime").value = timeValue;
 }
 
 
@@ -79,6 +81,14 @@ function bindPaymentMethodEvents() {
         );
 }
 
+
+function updatePaymentQr() {
+    const line = document.getElementById("paymentProvider").value === "LinePay";
+    const path = line ? "images/linepay.png" : "images/pxpayplus.png";
+    const img = document.getElementById("paymentQr");
+    img.src = path; img.alt = (line ? "LINE Pay" : "全支付") + " 收款 QR Code";
+    document.getElementById("paymentQrDownload").href = path;
+}
 
 function getPaymentMethod() {
 
@@ -103,9 +113,9 @@ function updatePaymentMethodFields() {
             "bankTransferFields"
         );
 
-    const faxFields =
+    const thirdFields =
         document.getElementById(
-            "faxCardFields"
+            "thirdPaymentFields"
         );
 
     const storeFields = document.getElementById("storePaymentFields");
@@ -115,32 +125,24 @@ function updatePaymentMethodFields() {
             "paymentMethodHelp"
         );
 
-    if (paymentMethod === "FaxCard") {
+    if (paymentMethod === "ThirdParty") {
 
         bankFields.classList.add("hidden");
-        faxFields.classList.remove("hidden");
+        thirdFields.classList.remove("hidden");
         storeFields.classList.add("hidden");
 
-        help.innerHTML = `
-        請依飯店提供的刷卡授權書完成傳真，再填寫傳真日期、時間與信用卡末四碼。
-        <br><br>
-        <a href="files/日暉傳真刷卡授權書.pdf"
-        download
-        style="color:#0066cc; font-weight:bold; text-decoration:underline;">
-       📄 下載傳真刷卡授權書
-    </a>
-`;
+        help.textContent = "請選擇支付平台，完成付款後填寫交易資料。";
 
     }
     else if (paymentMethod === "StorePayment") {
-        faxFields.classList.add("hidden");
+        thirdFields.classList.add("hidden");
         bankFields.classList.add("hidden");
         storeFields.classList.remove("hidden");
         help.textContent = "請填寫現場收款人員姓名；送出後仍須等待管理員確認收款並核准。";
     }
     else {
 
-        faxFields.classList.add("hidden");
+        thirdFields.classList.add("hidden");
         storeFields.classList.add("hidden");
         bankFields.classList.remove("hidden");
 
@@ -200,19 +202,20 @@ function submitTopup() {
             "accountLast5"
         ).value.trim();
 
-    const faxDate =
+    const thirdDate =
         document.getElementById(
-            "faxDate"
+            "thirdDate"
         ).value;
 
-    const faxTime =
+    const thirdTime =
         document.getElementById(
-            "faxTime"
+            "thirdTime"
         ).value;
 
-    const cardLast4 =
+    const paymentProvider = document.getElementById("paymentProvider").value;
+    const transactionId =
         document.getElementById(
-            "cardLast4"
+            "transactionId"
         ).value.trim();
 
     const cashierName = document.getElementById("cashierName").value.trim();
@@ -247,23 +250,23 @@ function submitTopup() {
             return;
         }
     }
-    else if (paymentMethod === "FaxCard") {
+    else if (paymentMethod === "ThirdParty") {
 
-        if (!faxDate) {
+        if (!thirdDate) {
             message.textContent =
-                "請選擇傳真日期";
+                "請選擇付款日期";
             return;
         }
 
-        if (!faxTime) {
+        if (!thirdTime) {
             message.textContent =
-                "請選擇傳真時間";
+                "請選擇付款時間";
             return;
         }
 
-        if (!/^\d{4}$/.test(cardLast4)) {
+        if (!transactionId || transactionId.length > 80) {
             message.textContent =
-                "請輸入4位數字的信用卡末四碼";
+                "請輸入付款交易序號";
             return;
         }
     }
@@ -302,9 +305,10 @@ function submitTopup() {
         transferTime,
         bank,
         accountLast5,
-        faxDate,
-        faxTime,
-        cardLast4,
+        thirdDate,
+        thirdTime,
+        paymentProvider,
+        transactionId,
         cashierName,
         note
     });
@@ -362,17 +366,18 @@ async function sendTopupRequest(formData) {
                                 formData.paymentMethod === "BankTransfer"
                                     ? formData.accountLast5
                                     : "",
-                            faxDate:
-                                formData.paymentMethod === "FaxCard"
-                                    ? formData.faxDate
+                            thirdDate:
+                                formData.paymentMethod === "ThirdParty"
+                                    ? formData.thirdDate
                                     : "",
-                            faxTime:
-                                formData.paymentMethod === "FaxCard"
-                                    ? formData.faxTime
+                            thirdTime:
+                                formData.paymentMethod === "ThirdParty"
+                                    ? formData.thirdTime
                                     : "",
-                            cardLast4:
-                                formData.paymentMethod === "FaxCard"
-                                    ? formData.cardLast4
+                            paymentProvider: formData.paymentMethod === "ThirdParty" ? formData.paymentProvider : "",
+                            transactionId:
+                                formData.paymentMethod === "ThirdParty"
+                                    ? formData.transactionId
                                     : "",
                             cashierName:
                                 formData.paymentMethod === "StorePayment" ? formData.cashierName : "",
@@ -433,47 +438,47 @@ function showConfirmModal(formData) {
     modal.className =
         "topup-success-modal";
 
-    const isFaxCard =
-        formData.paymentMethod === "FaxCard";
+    const isThirdParty =
+        formData.paymentMethod === "ThirdParty";
 
     const detailHtml =
         formData.paymentMethod === "StorePayment"
             ? `<div class="confirm-row"><span>付款方式</span><strong>現場商店付款</strong></div>
                <div class="confirm-row"><span>現場收款人員</span><strong>${escapeHtml(formData.cashierName)}</strong></div>`
-            : isFaxCard
+            : isThirdParty
             ? `
                 <div class="confirm-row">
                     <span>付款方式</span>
-                    <strong>傳真刷卡</strong>
+                    <strong>${formData.paymentProvider === "LinePay" ? "LINE Pay" : "全支付"}</strong>
                 </div>
 
                 <div class="confirm-row">
-                    <span>傳真日期</span>
+                    <span>付款日期</span>
                     <strong>
                         ${escapeHtml(
                             formatTransferDate(
-                                formData.faxDate
+                                formData.thirdDate
                             )
                         )}
                     </strong>
                 </div>
 
                 <div class="confirm-row">
-                    <span>傳真時間</span>
+                    <span>付款時間</span>
                     <strong>
                         ${escapeHtml(
                             formatTransferTime(
-                                formData.faxTime
+                                formData.thirdTime
                             )
                         )}
                     </strong>
                 </div>
 
                 <div class="confirm-row">
-                    <span>信用卡末四碼</span>
+                    <span>交易序號</span>
                     <strong>
                         ${escapeHtml(
-                            formData.cardLast4
+                            formData.transactionId
                         )}
                     </strong>
                 </div>

@@ -133,9 +133,9 @@
                         <input
                             type="radio"
                             name="paymentMethod"
-                            value="FaxCard"
+                            value="ThirdParty"
                         >
-                        <span>傳真刷卡</span>
+                        <span>第三方支付</span>
                     </label>
                     <label class="payment-method-option">
                         <input type="radio" name="paymentMethod" value="StorePayment">
@@ -223,64 +223,15 @@
             </div>
 
 
-            <!-- 傳真刷卡欄位 -->
-            <div
-                id="faxCardFields"
-                class="payment-method-section hidden"
-            >
-
-                <div class="form-group">
-
-                    <label for="faxDate">
-                        傳真日期
-                    </label>
-
-                    <input
-                        id="faxDate"
-                        type="date"
-                    >
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="faxTime">
-                        傳真時間
-                    </label>
-
-                    <input
-                        id="faxTime"
-                        type="time"
-                    >
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="cardLast4">
-                        信用卡末四碼
-                    </label>
-
-                    <input
-                        id="cardLast4"
-                        type="text"
-                        maxlength="4"
-                        inputmode="numeric"
-                        autocomplete="off"
-                        placeholder="請輸入4位數字"
-                    >
-
-                </div>
-
-                <div class="topup-notice">
-                    🔒 網頁只記錄信用卡末四碼。完整卡號、有效期限及安全碼請勿輸入本系統。
-                </div>
-
+            <!-- 第三方支付 -->
+            <div id="thirdPaymentFields" class="payment-method-section hidden">
+                <div class="form-group"><label for="paymentProvider">支付平台</label><select id="paymentProvider" style="width:100%;padding:12px;font-size:16px"><option value="LinePay">LINE Pay</option><option value="PXPayPlus">全支付</option></select></div>
+                <div style="text-align:center;background:white;padding:16px;border-radius:12px"><img id="paymentQr" src="images/linepay.png" alt="LINE Pay 收款 QR Code" style="width:250px;max-width:100%;height:auto;image-rendering:pixelated"><p>請使用對應 APP 掃描，依訂單金額付款。</p><a id="paymentQrDownload" href="images/linepay.png" download>儲存付款 QR Code</a><p>若同一手機無法掃描，請使用另一裝置顯示 QR Code。</p></div>
+                <div class="form-group"><label for="thirdDate">付款日期</label><input id="thirdDate" type="date"></div>
+                <div class="form-group"><label for="thirdTime">付款時間</label><input id="thirdTime" type="time"></div>
+                <div class="form-group"><label for="transactionId">付款交易序號（必填）</label><input id="transactionId" type="text" maxlength="80" autocomplete="off" placeholder="請輸入付款紀錄中的交易序號"></div>
+                <div class="topup-notice">付款資料送出後，須由管理員確認實際收款。</div>
             </div>
-
-
             <!-- 現場商店付款 -->
             <div id="storePaymentFields" class="payment-method-section hidden">
                 <div class="form-group">
@@ -352,7 +303,7 @@
 </div>
 
 
-<script src="topup.js"></script>
+<script src="topup.js?v=20261203"></script>
 
 </body>
 

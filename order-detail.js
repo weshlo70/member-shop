@@ -342,7 +342,7 @@ function renderOrder(order) {
                 </span>
 
                 <strong>
-                    ${escapeHtml(({BankTransfer:"銀行匯款",FaxCard:"傳真刷卡",StorePayment:"現場商店付款"})[order.paymentMethod] || "尚未提供／歷史訂單")}
+                    ${escapeHtml(({BankTransfer:"銀行匯款",FaxCard:"傳真刷卡",ThirdParty:order.paymentProvider === "LinePay" ? "第三方支付（LINE Pay）" : order.paymentProvider === "PXPayPlus" ? "第三方支付（全支付）" : "第三方支付",StorePayment:"現場商店付款"})[order.paymentMethod] || "尚未提供／歷史訂單")}
                 </strong>
 
             </div>

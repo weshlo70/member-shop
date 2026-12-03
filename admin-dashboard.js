@@ -383,6 +383,8 @@ function renderRequests(
               ${
                 request.paymentMethod === "StorePayment"
                   ? `<div>🏪 現場收款人員：${escapeHtml(request.cashierName || "-")}</div>`
+                  : request.paymentMethod === "ThirdParty"
+                  ? `<div>支付平台：${escapeHtml(request.paymentProvider === "LinePay" ? "LINE Pay" : request.paymentProvider === "PXPayPlus" ? "全支付" : "-")}</div><div>付款日期：${escapeHtml(request.thirdDate || "-")}</div><div>付款時間：${escapeHtml(request.thirdTime || "-")}</div><div>交易序號：${escapeHtml(request.transactionId || "-")}</div>`
                   : request.paymentMethod === "FaxCard"
                   ? `
                       <div>
@@ -803,7 +805,7 @@ function getPaymentMethodText(
 ) {
 
   if (!paymentMethod) return "尚未提供／歷史訂單";
-  return paymentMethod === "FaxCard" ? "傳真刷卡" :
+  return paymentMethod === "ThirdParty" ? "第三方支付" : paymentMethod === "FaxCard" ? "傳真刷卡" :
     paymentMethod === "StorePayment" ? "現場商店付款" : "銀行匯款";
 }
 
