@@ -55,6 +55,13 @@
                 grid-template-columns: 1fr;
             }
         }
+        .provider-buttons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+        .provider-buttons .provider-button { width:100%; min-height:56px; padding:12px 8px; border:2px solid var(--provider-color); border-radius:12px; background:#fff; color:var(--provider-color); font-size:18px; font-weight:700; cursor:pointer; }
+        .line-provider { --provider-color:#00864a; }
+        .px-provider { --provider-color:#b95010; }
+        .provider-buttons .provider-button[aria-pressed="true"] { background:var(--provider-color); color:#fff; }
+        .provider-button[aria-pressed="true"]::before { content:"✓ "; }
+        .provider-button:focus-visible { outline:3px solid #333; outline-offset:3px; }
     </style>
     <script src="logo.js" defer></script>
 </head>
@@ -225,7 +232,14 @@
 
             <!-- 第三方支付 -->
             <div id="thirdPaymentFields" class="payment-method-section hidden">
-                <div class="form-group"><label for="paymentProvider">支付平台</label><select id="paymentProvider" style="width:100%;padding:12px;font-size:16px"><option value="LinePay">LINE Pay</option><option value="PXPayPlus">全支付</option></select></div>
+                <div class="form-group">
+                    <label id="providerLabel">支付平台（請點選）</label>
+                    <input type="hidden" id="paymentProvider" value="LinePay">
+                    <div class="provider-buttons" role="group" aria-labelledby="providerLabel">
+                        <button type="button" class="provider-button line-provider" data-provider="LinePay" aria-pressed="true">LINE Pay</button>
+                        <button type="button" class="provider-button px-provider" data-provider="PXPayPlus" aria-pressed="false">全支付</button>
+                    </div>
+                </div>
                 <div style="text-align:center;background:white;padding:16px;border-radius:12px"><img id="paymentQr" src="images/linepay.png" alt="LINE Pay 收款 QR Code" style="width:250px;max-width:100%;height:auto;image-rendering:pixelated"><p>請使用對應 APP 掃描，依訂單金額付款。</p><a id="paymentQrDownload" href="images/linepay.png" download>儲存付款 QR Code</a><p>若同一手機無法掃描，請使用另一裝置顯示 QR Code。</p></div>
                 <div class="form-group"><label for="thirdDate">付款日期</label><input id="thirdDate" type="date"></div>
                 <div class="form-group"><label for="thirdTime">付款時間</label><input id="thirdTime" type="time"></div>
@@ -303,7 +317,7 @@
 </div>
 
 
-<script src="topup.js?v=20261203"></script>
+<script src="topup.js?v=20261203b"></script>
 
 </body>
 

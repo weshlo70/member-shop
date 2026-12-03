@@ -24,7 +24,12 @@ document.addEventListener(
 
         setDefaultDateTime();
         bindPaymentMethodEvents();
-        document.getElementById("paymentProvider").addEventListener("change", updatePaymentQr);
+        document.querySelectorAll(".provider-button").forEach(button => {
+            button.addEventListener("click", () => {
+                document.getElementById("paymentProvider").value = button.dataset.provider;
+                updatePaymentQr();
+            });
+        });
         updatePaymentQr();
         updatePaymentMethodFields();
         loadPaymentOrder(token);
@@ -83,6 +88,10 @@ function bindPaymentMethodEvents() {
 
 
 function updatePaymentQr() {
+    const provider = document.getElementById("paymentProvider").value;
+    document.querySelectorAll(".provider-button").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.provider === provider));
+    });
     const line = document.getElementById("paymentProvider").value === "LinePay";
     const path = line ? "images/linepay.png" : "images/pxpayplus.png";
     const img = document.getElementById("paymentQr");
