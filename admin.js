@@ -1,5 +1,4 @@
-const API_URL =
-  "https://script.google.com/macros/s/AKfycbzoiQXbZQt12Ez_2yz2aQo4guCJwrmggYgGZr2XhB1N0xXXXH7qLUmp4-9xzDhMCvtN/exec";
+const API_URL = "https://papago-member-admin.wesh-lo.workers.dev";
 
 
 const adminTokenKey =
@@ -182,9 +181,7 @@ async function checkAdminLogin(token) {
 
     const response =
       await fetch(
-        API_URL +
-        "?action=adminMe&token=" +
-        encodeURIComponent(token)
+        API_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({action:"adminMe",token})}
       );
 
 

@@ -1,5 +1,4 @@
-const API_URL =
-  "https://script.google.com/macros/s/AKfycbzoiQXbZQt12Ez_2yz2aQo4guCJwrmggYgGZr2XhB1N0xXXXH7qLUmp4-9xzDhMCvtN/exec";
+const API_URL = "https://papago-member-admin.wesh-lo.workers.dev";
 
 
 const ADMIN_TOKEN_KEY =
