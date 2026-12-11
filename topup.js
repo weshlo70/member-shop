@@ -1,3 +1,4 @@
+function shopReady(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn();}
 // ========================================
 // Apps Script API 網址
 // ========================================
@@ -10,8 +11,7 @@ const API_URL =
 // 啟動
 // ========================================
 
-document.addEventListener(
-    "DOMContentLoaded",
+shopReady(
     function () {
 
         const token =

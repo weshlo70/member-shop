@@ -1,3 +1,4 @@
+function shopReady(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn();}
 // ========================================
 // 訂單詳情
 // ========================================
@@ -11,8 +12,7 @@ const ORDER_DETAIL_API_URL =
 // 啟動
 // ========================================
 
-document.addEventListener(
-    "DOMContentLoaded",
+shopReady(
     function () {
 
         loadOrderDetail();

@@ -1,3 +1,4 @@
+function shopReady(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn();}
 
 /* ========================================
    Apps Script API 網址
@@ -27,7 +28,7 @@ const loading = document.getElementById("loading");
    啟動
 ======================================== */
 
-document.addEventListener("DOMContentLoaded", function () {
+shopReady( function () {
 
     const token = localStorage.getItem("memberToken");
 

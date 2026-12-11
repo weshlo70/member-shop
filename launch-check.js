@@ -1,0 +1,8 @@
+(()=>{
+const api='https://script.google.com/macros/s/AKfycbzoiQXbZQt12Ez_2yz2aQo4guCJwrmggYgGZr2XhB1N0xXXXH7qLUmp4-9xzDhMCvtN/exec';
+const nativeFetch=window.fetch.bind(window);
+const preview=()=>sessionStorage.getItem('shopPreview')||'';
+window.shopStatus=async()=>{const r=await nativeFetch(api+'?action=shopStatus&preview='+encodeURIComponent(preview())+'&_='+Date.now(),{cache:'no-store'});const j=await r.json();if(!j.success||typeof j.allowed!=='boolean')throw Error('無法確認商城狀態');return j;};
+window.fetch=async(input,init)=>{if(typeof input==='string'&&input.startsWith(api)&&(input===api||input.startsWith(api+'?'))){const t=preview();if(t){if(init&&String(init.method).toUpperCase()==='POST'){init={...init,body:JSON.stringify({...JSON.parse(init.body),preview:t})};}else{const u=new URL(input);u.searchParams.set('preview',t);input=u.href;}}const r=await nativeFetch(input,init);try{const j=await r.clone().json();if(j.code==='SHOP_CLOSED')location.replace('coming-soon.html');}catch(e){}return r;}return nativeFetch(input,init);};
+window.addEventListener('DOMContentLoaded',async()=>{if(document.body.dataset.launchPage!=='member')return;try{const s=await window.shopStatus();if(!s.allowed){location.replace('coming-soon.html');return;}document.documentElement.style.visibility='';if(preview()&&!s.open){const b=document.createElement('div');b.style.cssText='background:#fff0c2;padding:10px;text-align:center';b.textContent='管理員預覽模式（測試訂單仍會寫入正式資料）';document.body.prepend(b);}const src=document.body.dataset.memberScript;if(src){const el=document.createElement('script');el.src=src;document.body.append(el);}}catch(e){location.replace('coming-soon.html');}});
+})();

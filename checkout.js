@@ -1,3 +1,4 @@
+function shopReady(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn();}
 // ========================================
 // 結帳頁
 // ========================================
@@ -18,8 +19,7 @@ const CHECKOUT_API_URL =
 // 啟動
 // ========================================
 
-document.addEventListener(
-    "DOMContentLoaded",
+shopReady(
     function () {
 
         loadCheckout();
