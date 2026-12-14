@@ -879,7 +879,10 @@ function getStatusClass(
 
     case "Pending":
       return "status-pending";
-
+      
+    case "Unpaid":
+      return "status-unpaid";
+      
     case "Paid":
     case "Approved":
       return "status-approved";
