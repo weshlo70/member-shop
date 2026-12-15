@@ -24,6 +24,35 @@ const loginMessage = document.getElementById("loginMessage");
 const loading = document.getElementById("loading");
 
 
+let memberWidget = null;
+let memberChallengeLoading = false;
+let memberLoginBusy = false;
+function initMemberTurnstile() {
+    if (memberWidget !== null || memberChallengeLoading) return;
+    memberChallengeLoading = true;
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.onload = () => {
+        memberChallengeLoading = false;
+        try {
+            memberWidget = window.turnstile.render("#memberTurnstile", {
+                sitekey: "0x4AAAAAAGwQA346VcMelzZF",
+                action: "member_login",
+                language: "zh-TW",
+                size: "flexible",
+                "error-callback": () => { loginMessage.textContent = "人機驗證暫時無法完成，請稍後再試"; },
+                "expired-callback": () => { resetMemberTurnstile(); }
+            });
+        } catch (e) { loginMessage.textContent = "無法載入人機驗證，請重新整理頁面"; }
+    };
+    script.onerror = () => { memberChallengeLoading = false; script.remove(); loginMessage.textContent = "無法載入人機驗證，請重新整理頁面"; };
+    document.head.appendChild(script);
+}
+function resetMemberTurnstile() {
+    if (memberWidget !== null && window.turnstile) window.turnstile.reset(memberWidget);
+}
+
 /* ========================================
    啟動
 ======================================== */
@@ -34,6 +63,8 @@ shopReady( function () {
 
     if (token) {
         loadMember(token);
+    } else {
+        initMemberTurnstile();
     }
 
 });
@@ -72,6 +103,7 @@ idLast4Input.addEventListener("keydown", function (event) {
 ======================================== */
 
 async function login() {
+    if (memberLoginBusy) return;
 
     const phone = phoneInput.value.trim();
     const idLast4 = idLast4Input.value.trim();
@@ -100,6 +132,13 @@ async function login() {
 
     }
 
+    const turnstileToken = memberWidget !== null && window.turnstile ? window.turnstile.getResponse(memberWidget) : "";
+    if (!turnstileToken) {
+        initMemberTurnstile();
+        loginMessage.textContent = "請稍候，完成人機驗證後再登入";
+        return;
+    }
+    memberLoginBusy = true;
     setLoading(true);
     loginButton.disabled = true;
 
@@ -120,7 +159,8 @@ async function login() {
                 // 改用手機號碼
                 phone: phone,
 
-                idLast4: idLast4
+                idLast4: idLast4,
+                turnstileToken: turnstileToken
 
             })
 
@@ -163,6 +203,8 @@ async function login() {
 
         setLoading(false);
         loginButton.disabled = false;
+        memberLoginBusy = false;
+        resetMemberTurnstile();
 
     }
 
@@ -248,6 +290,8 @@ function showLogin() {
 
     homePage.classList.add("hidden");
     loginPage.classList.remove("hidden");
+    initMemberTurnstile();
+    resetMemberTurnstile();
 
 }
 
