@@ -2409,3 +2409,18 @@ button {
     background: #9ca3af;
     color: #ffffff;
 }
+
+/* 首頁與商城：兩個政策連結左右並排 */
+.shopping-guide-footer.policy-links {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(12px, 4vw, 28px);
+}
+
+.shopping-guide-footer.policy-links > a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: clamp(13px, 3.5vw, 18px);
+}
