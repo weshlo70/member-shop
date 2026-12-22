@@ -8,6 +8,43 @@
     <meta name="referrer" content="no-referrer">
     <script>document.documentElement.style.visibility="hidden";</script>
     <script src="launch-check.js?v=20261211"></script>
+    <style>
+        .privacy-page { max-width: 780px; padding-top: 16px; padding-bottom: 24px; }
+        .privacy-instruction { margin: 0 0 10px; font-size: 15px; line-height: 1.5; color: #56615a; }
+        .privacy-first-notice { margin: 0 0 10px; line-height: 1.6; font-size: 17px; font-weight: 600; }
+        .privacy-scroll {
+            box-sizing: border-box;
+            height: clamp(180px, 40vh, 420px);
+            height: clamp(180px, 40dvh, 420px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            overscroll-behavior-y: contain;
+            scrollbar-gutter: stable;
+            background: #fff;
+            border: 1px solid #c6ceca;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 16px;
+            line-height: 1.75;
+        }
+        .privacy-scroll:focus-visible { outline: 2px solid #486655; outline-offset: 2px; }
+        .privacy-scroll .guide-intro { margin: 0 0 16px; }
+        .privacy-scroll .guide-intro h1 { font-size: 20px; }
+        .privacy-scroll .guide-intro p { color: #333; line-height: 1.75; }
+        .privacy-scroll .guide-section { margin: 0 0 16px; padding: 16px 0 0; border-top: 1px solid #e2e7e4; border-radius: 0; box-shadow: none; }
+        .privacy-scroll .guide-section h2 { font-size: 18px; margin-bottom: 8px; }
+        .privacy-scroll .guide-section p { margin-bottom: 10px; line-height: 1.75; }
+        .privacy-scroll .guide-section:last-child { margin-bottom: 0; }
+        .privacy-page #privacyConfirmation { margin: 12px 0 0; padding: 14px; }
+        .privacy-page #privacyConfirmation h2 { font-size: 18px; margin-bottom: 10px; }
+        .privacy-page #privacyMessage { min-height: 0; margin: 8px 0; }
+        .privacy-page #privacyMessage:empty { display: none; }
+        .privacy-page #privacyNav { margin: 16px 0; }
+        @media (max-width: 600px) {
+            .privacy-page { padding: 12px; }
+            .privacy-scroll { padding: 12px; }
+        }
+    </style>
 </head>
 <body data-launch-page="member" data-member-script="privacy-policy.js?v=20261222privacy">
 <div class="app">
@@ -15,21 +52,11 @@
         <a class="back-button" href="index.html" aria-label="返回貴賓首頁">←</a>
         <div class="header-title">個人資料保護政策</div>
     </header>
-    <main class="container guide-container">
+    <main class="container guide-container privacy-page">
+<p id="privacyNotice" class="privacy-first-notice" hidden>首次登入請閱讀政策，並勾選下方確認。每個政策版本只需確認一次。</p>
+<p id="privacyScrollHint" class="privacy-instruction">請在下方文字視窗內上下捲動，閱讀完整政策。</p>
+<div class="privacy-scroll" tabindex="0" role="region" aria-label="完整個人資料保護政策" aria-describedby="privacyScrollHint">
 <div class="guide-intro"><h1>樂齡貴賓專區個人資料保護政策</h1><p>日暉池上股份有限公司台東分公司（以下簡稱本公司）為保障貴賓個人資料及隱私權益，依據《個人資料保護法》及相關法令規定，訂定本個人資料保護政策，說明本公司於「樂齡貴賓專區」電子商務平台（以下簡稱本平台）蒐集、處理及利用個人資料之方式與相關保護措施。</p></div>
-<section id="privacyNotice" class="guide-section" hidden><h2>首次登入閱讀確認</h2><p>請閱讀本頁政策後，在頁面最下方勾選確認。每個政策版本只需確認一次。</p><a href="#privacyConfirmation" class="guide-home" style="display:inline-block;padding:10px 14px;border-radius:10px;">前往閱讀確認欄位</a></section>
-<nav class="guide-nav" aria-label="內容導覽">
-<a href="#privacy-1">一、個人資料蒐集之目的及類別</a>
-<a href="#privacy-2">二、個人資料利用之期間、地區、對象及方式</a>
-<a href="#privacy-3">三、貴賓資料之使用及更新</a>
-<a href="#privacy-4">四、付款資料及第三方服務</a>
-<a href="#privacy-5">五、Cookie及網站相關技術</a>
-<a href="#privacy-6">六、個人資料安全維護措施</a>
-<a href="#privacy-7">七、貴賓個人資料之權利</a>
-<a href="#privacy-8">八、個人資料之使用範圍</a>
-<a href="#privacy-9">九、政策修訂及公告</a>
-<a href="#privacy-10">十、聯絡資訊</a>
-</nav>
 <section class="guide-section" id="privacy-1">
 <h2>一、個人資料蒐集之目的及類別</h2>
 <p>本平台為日暉國際渡假村既有樂齡貴賓專屬之電子商務平台，僅開放既有樂齡貴賓登入使用。</p>
@@ -121,6 +148,7 @@
 <p>本人了解，為使用「樂齡貴賓專區」電子商務平台進行身分驗證、商品訂購、付款、配送及售後服務等功能，須提供本人相關必要個人資料；如未提供必要資料，可能無法完成身分驗證或使用相關服務。</p>
 <p>本人並知悉日暉池上股份有限公司台東分公司將依個人資料保護法及相關法令規定，於合法且必要之範圍內蒐集、處理及利用本人之個人資料。</p>
 </section>
+</div>
 <section id="privacyConfirmation" class="guide-section" hidden>
 <h2>確認並進入商城</h2>
 <label style="display:flex;align-items:flex-start;gap:12px;line-height:1.8;font-size:18px;cursor:pointer;"><input id="privacyAccepted" type="checkbox" style="width:24px;height:24px;flex:0 0 24px;margin-top:4px;" disabled>我已閱讀並知悉上述個人資料保護政策。</label>
