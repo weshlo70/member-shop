@@ -9,7 +9,7 @@
     <script>document.documentElement.style.visibility="hidden";</script>
     <script src="launch-check.js?v=20261211"></script>
 </head>
-<body data-launch-page="member">
+<body data-launch-page="member" data-member-script="privacy-policy.js?v=20261222privacy">
 <div class="app">
     <header class="header">
         <a class="back-button" href="index.html" aria-label="返回貴賓首頁">←</a>
@@ -17,6 +17,7 @@
     </header>
     <main class="container guide-container">
 <div class="guide-intro"><h1>樂齡貴賓專區個人資料保護政策</h1><p>日暉池上股份有限公司台東分公司（以下簡稱本公司）為保障貴賓個人資料及隱私權益，依據《個人資料保護法》及相關法令規定，訂定本個人資料保護政策，說明本公司於「樂齡貴賓專區」電子商務平台（以下簡稱本平台）蒐集、處理及利用個人資料之方式與相關保護措施。</p></div>
+<section id="privacyNotice" class="guide-section" hidden><h2>首次登入閱讀確認</h2><p>請閱讀本頁政策後，在頁面最下方勾選確認。每個政策版本只需確認一次。</p><a href="#privacyConfirmation" class="guide-home" style="display:inline-block;padding:10px 14px;border-radius:10px;">前往閱讀確認欄位</a></section>
 <nav class="guide-nav" aria-label="內容導覽">
 <a href="#privacy-1">一、個人資料蒐集之目的及類別</a>
 <a href="#privacy-2">二、個人資料利用之期間、地區、對象及方式</a>
@@ -116,11 +117,18 @@
 <section class="guide-section">
 <p class="guide-note">本政策最後修訂日期：2026年12月22日</p>
 <h2>閱讀確認</h2>
-<p>□ 我已閱讀並知悉日暉池上股份有限公司台東分公司之「樂齡貴賓專區個人資料保護政策」，了解日暉池上股份有限公司台東分公司蒐集、處理及利用本人個人資料之目的、類別、利用期間、地區、對象及方式，以及本人依法得行使之個人資料相關權利及申請方式。</p>
+<p>我已閱讀並知悉日暉池上股份有限公司台東分公司之「樂齡貴賓專區個人資料保護政策」，了解日暉池上股份有限公司台東分公司蒐集、處理及利用本人個人資料之目的、類別、利用期間、地區、對象及方式，以及本人依法得行使之個人資料相關權利及申請方式。</p>
 <p>本人了解，為使用「樂齡貴賓專區」電子商務平台進行身分驗證、商品訂購、付款、配送及售後服務等功能，須提供本人相關必要個人資料；如未提供必要資料，可能無法完成身分驗證或使用相關服務。</p>
 <p>本人並知悉日暉池上股份有限公司台東分公司將依個人資料保護法及相關法令規定，於合法且必要之範圍內蒐集、處理及利用本人之個人資料。</p>
 </section>
-<div class="guide-bottom"><a href="index.html" class="guide-return">← 返回貴賓首頁</a><a href="shopping-guide.html" class="guide-home">購物須知與服務說明</a></div>
+<section id="privacyConfirmation" class="guide-section" hidden>
+<h2>確認並進入商城</h2>
+<label style="display:flex;align-items:flex-start;gap:12px;line-height:1.8;font-size:18px;cursor:pointer;"><input id="privacyAccepted" type="checkbox" style="width:24px;height:24px;flex:0 0 24px;margin-top:4px;" disabled>我已閱讀並知悉上述個人資料保護政策。</label>
+<p id="privacyMessage" class="message" role="status" aria-live="polite"></p>
+<button type="button" class="primary-button" id="privacySubmit" disabled>確認並進入商城</button>
+<button type="button" id="privacyLogout" class="guide-home" style="display:block;width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;font-size:16px;cursor:pointer;">暫不確認，返回登入</button>
+</section>
+<div id="privacyNav" class="guide-bottom"><a href="index.html" class="guide-return">← 返回貴賓首頁</a><a href="shopping-guide.html" class="guide-home">購物須知與服務說明</a></div>
     </main>
 </div>
 </body>
