@@ -183,8 +183,8 @@ async function login() {
             data.token
         );
 
-        // 顯示會員首頁
-        showMember(data.member);
+        // 先由後端確認本版政策是否已確認，再顯示首頁。
+        await loadMember(data.token);
 
         // 清除登入欄位
         phoneInput.value = "";
@@ -229,11 +229,17 @@ async function loadMember(token) {
 
         const data = await response.json();
 
+        if (data.code === "PRIVACY_REQUIRED") {
+            window.location.replace("privacy-policy.html?confirm=1");
+            return;
+        }
+
         if (!data.success) {
 
             localStorage.removeItem("memberToken");
 
             showLogin();
+            if (data.code === "PRIVACY_ERROR") loginMessage.textContent = data.message;
 
             return;
 
